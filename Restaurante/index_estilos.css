@@ -1,0 +1,226 @@
+
+/* =========================================
+   PALETA EL MARQUÉS - VANGUARDIA Y SOFISTICACIÓN
+   ========================================= */
+html {
+    --bg-main: #141414;        /* Negro Pizarra */
+    --bg-card: #1F1F1F;        /* Gris Humo Oscuro */
+    --accent-gold: #B8860B;    /* Bronce Cálido */
+    --accent-wine: #6E1E2A;    /* Burdeos Vino */
+    --text-main: #F4F4F2;      /* Blanco Marfil */
+    --text-muted: #B8B8B2;     /* Gris claro para textos secundarios */
+    --border-subtle: rgba(184, 134, 11, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    padding: 32px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Contenedor principal centrado */
+body > * {
+    width: 100%;
+    max-width: 760px;
+}
+
+/* =========================================
+   CABECERA Y TÍTULO
+   ========================================= */
+header {
+    text-align: center;
+    padding: 24px 16px 28px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+header h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
+}
+
+header h1::after {
+    content: "";
+    display: block;
+    width: 72px;
+    height: 2px;
+    margin: 12px auto 0;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+}
+
+/* =========================================
+   IMAGEN PRINCIPAL
+   ========================================= */
+img {
+    display: block;
+    width: 100% !important;
+    max-width: 520px;
+    height: auto;
+    margin: 0 auto 24px;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    object-fit: cover;
+}
+
+/* =========================================
+   NAVEGACIÓN DE PLATOS (OL)
+   ========================================= */
+nav {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 18px 0 24px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+
+nav ol {
+    list-style: none;
+    counter-reset: plato-counter;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+nav ol li {
+    counter-increment: plato-counter;
+}
+
+nav ol li a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+nav ol li a::before {
+    content: "0" counter(plato-counter);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    min-width: 28px;
+}
+
+nav ol li a:hover {
+    background-color: rgba(184, 134, 11, 0.1);
+    border-color: var(--accent-gold);
+    transform: translateX(4px);
+    color: #fff;
+}
+
+/* =========================================
+   ENLACES Y BOTONES DE ACCIÓN
+   ========================================= */
+a {
+    color: var(--accent-gold);
+    transition: all 0.25s ease;
+}
+
+/* Enlace de horario destacado */
+a[href*="horario.html"] {
+    display: block;
+    text-align: center;
+    padding: 12px 18px;
+    margin: 8px auto 14px;
+    max-width: 340px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+a[href*="horario.html"]:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+}
+
+/* Enlaces de formularios (mensajes, reserva, reseña) */
+a[href*="formulario_"] {
+    display: inline-block;
+    text-align: center;
+    padding: 12px 20px;
+    margin: 6px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+}
+
+a[href*="formulario_"]:hover {
+    background-color: var(--accent-gold);
+    color: #141414;
+    border-color: var(--accent-gold);
+    transform: translateY(-2px);
+}
+
+/* Botón principal de reserva con acento Burdeos Vino */
+a[href*="formulario_reserva.html"] {
+    background-color: var(--accent-wine);
+    border-color: var(--accent-wine);
+    color: var(--text-main);
+}
+
+a[href*="formulario_reserva.html"]:hover {
+    background-color: #862534;
+    border-color: var(--accent-gold);
+    color: #fff;
+}
+
+/* Enlace de regreso al menú principal */
+a[href*="index.html"] {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    border-bottom: 1px dashed rgba(184, 134, 11, 0.5);
+    padding-bottom: 2px;
+}
+
+a[href*="index.html"]:hover {
+    color: var(--accent-gold);
+    border-bottom-color: var(--accent-gold);
+}
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+footer {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
