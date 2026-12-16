@@ -1,0 +1,629 @@
+
+html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    --bg-main: #141414;          /* Negro Pizarra */
+    --bg-card: #1F1F1F;          /* Gris Humo Oscuro */
+    --bg-elevated: #262626;      /* Superficie ligeramente más clara */
+    --bg-input: #171717;         /* Fondo de campos de formulario */
+    --accent-gold: #B8860B;      /* Bronce Cálido */
+    --accent-gold-light: #D4A42A;/* Bronce iluminado para hover */
+    --accent-wine: #6E1E2A;      /* Burdeos Vino */
+    --accent-wine-hover: #8B2635;/* Burdeos iluminado */
+    --text-main: #F4F4F2;        /* Blanco Marfil */
+    --text-muted: #B8B8B2;       /* Gris claro para textos secundarios */
+    --border-subtle: rgba(184, 134, 11, 0.25);
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.65;
+    padding: 36px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Contenedor principal centrado y uniforme en todas las páginas */
+body > * {
+    width: 100%;
+    max-width: 820px;
+}
+
+/* =========================================
+   CABECERA Y TÍTULOS
+   ========================================= */
+header {
+    text-align: center;
+    padding: 20px 16px 24px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+header h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(2.4rem, 6vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-main);
+    text-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
+}
+
+header h1::after {
+    content: "";
+    display: block;
+    width: 78px;
+    height: 2px;
+    margin: 14px auto 0;
+    background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+}
+
+h2 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+    font-weight: 700;
+    color: var(--accent-gold);
+    letter-spacing: 0.04em;
+    margin: 8px 0 14px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.16);
+}
+
+h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: clamp(1.35rem, 3vw, 1.7rem);
+    font-weight: 700;
+    color: var(--text-main);
+    letter-spacing: 0.03em;
+    margin: 18px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+h3::before {
+    content: "";
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    background-color: var(--accent-gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+}
+
+p {
+    color: var(--text-main);
+    margin-bottom: 14px;
+}
+
+/* =========================================
+   IMÁGENES
+   ========================================= */
+img {
+    display: block;
+    width: 100% !important;
+    max-width: 540px;
+    height: auto;
+    margin: 22px auto 26px;
+    border-radius: 12px;
+    border: 1px solid var(--border-subtle);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+    object-fit: cover;
+    transition: transform 0.35s ease, border-color 0.35s ease;
+}
+
+img:hover {
+    transform: scale(1.015);
+    border-color: rgba(184, 134, 11, 0.55);
+}
+
+/* =========================================
+   LISTAS DE INGREDIENTES (FUERA DE NAV)
+   ========================================= */
+body > ul,
+section > ul,
+article > ul {
+    list-style: none;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+body > ul li,
+section > ul li,
+article > ul li {
+    position: relative;
+    padding-left: 22px;
+    color: var(--text-main);
+    font-size: 0.96rem;
+}
+
+body > ul li::before,
+section > ul li::before,
+article > ul li::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+    top: -1px;
+    color: var(--accent-gold);
+    font-size: 1.2rem;
+    line-height: 1.5;
+}
+
+/* =========================================
+   NAVEGACIÓN DE PLATOS Y PASOS DE PREPARACIÓN
+   ========================================= */
+nav {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 22px 24px;
+    margin: 14px 0 26px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+}
+
+nav ol,
+nav ul {
+    list-style: none;
+    counter-reset: item-counter;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+nav ol li,
+nav ul li {
+    counter-increment: item-counter;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 18px;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.25s ease;
+}
+
+nav ol li a::before {
+    content: counter(item-counter, decimal-leading-zero);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    min-width: 28px;
+}
+
+nav a:hover {
+    background-color: rgba(184, 134, 11, 0.11);
+    border-color: var(--accent-gold);
+    transform: translateX(5px);
+    color: #ffffff;
+}
+
+nav ol li:not(:has(a)) {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 13px 16px;
+    border-radius: 9px;
+    background-color: rgba(255, 255, 255, 0.02);
+    border-left: 3px solid rgba(184, 134, 11, 0.45);
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+
+nav ol li:not(:has(a))::before {
+    content: counter(item-counter, decimal-leading-zero);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    min-width: 28px;
+    line-height: 1.45;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   FORMULARIOS (MENSAJES, RESERVA, RESEÑA)
+   ========================================= */
+form {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin: 12px 0 26px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.48);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+fieldset {
+    border: 1px solid rgba(184, 134, 11, 0.22);
+    border-radius: 10px;
+    padding: 18px 20px;
+    background-color: rgba(255, 255, 255, 0.015);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+legend {
+    padding: 0 10px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--accent-gold);
+    letter-spacing: 0.03em;
+}
+
+label {
+    display: block;
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 2px;
+}
+
+label:has(input[type="checkbox"]),
+label:has(input[type="radio"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+    cursor: pointer;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+label:has(input[type="checkbox"]):hover,
+label:has(input[type="radio"]):hover {
+    color: var(--text-main);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="button"]),
+select,
+textarea {
+    width: 100% !important;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(184, 134, 11, 0.28);
+    background-color: var(--bg-input);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+}
+
+select option {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="button"]):hover,
+select:hover,
+textarea:hover {
+    border-color: rgba(184, 134, 11, 0.5);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="reset"]):not([type="button"]):focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent-gold);
+    background-color: #1a1a1a;
+    box-shadow: 0 0 0 3px rgba(184, 134, 11, 0.18);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: rgba(184, 184, 178, 0.55);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+    width: 17px !important;
+    height: 17px;
+    accent-color: var(--accent-gold);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+button[type="submit"],
+input[type="submit"],
+button[type="reset"],
+input[type="reset"] {
+    padding: 13px 22px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+button[type="submit"],
+input[type="submit"] {
+    margin-top: 6px;
+    background-color: var(--accent-wine);
+    color: var(--text-main);
+    border: 1px solid rgba(184, 134, 11, 0.45);
+}
+
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+    background-color: var(--accent-wine-hover);
+    border-color: var(--accent-gold);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+button[type="reset"],
+input[type="reset"] {
+    background-color: transparent;
+    color: var(--text-muted);
+    border: 1px solid rgba(184, 184, 178, 0.3);
+}
+
+button[type="reset"]:hover,
+input[type="reset"]:hover {
+    background-color: var(--bg-elevated);
+    color: var(--text-main);
+    border-color: rgba(184, 134, 11, 0.45);
+}
+
+/* =========================================
+   ENLACES Y BOTONES DE ACCIÓN
+   ========================================= */
+a {
+    color: var(--accent-gold);
+    transition: all 0.25s ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent-gold-light);
+    outline-offset: 2px;
+}
+
+a[href*="horario.html"] {
+    display: block;
+    text-align: center;
+    padding: 12px 20px;
+    margin: 6px auto 16px;
+    max-width: 340px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+a[href*="horario.html"]:hover {
+    border-color: var(--accent-gold);
+    color: var(--accent-gold-light);
+    background-color: var(--bg-elevated);
+}
+
+a[href*="formulario_"] {
+    display: inline-block;
+    text-align: center;
+    padding: 12px 22px;
+    margin: 6px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    border: 1px solid var(--border-subtle);
+}
+
+a[href*="formulario_"]:hover {
+    background-color: var(--accent-gold);
+    color: #141414;
+    border-color: var(--accent-gold);
+    transform: translateY(-2px);
+}
+
+a[href*="formulario_reserva.html"] {
+    background-color: var(--accent-wine);
+    border-color: rgba(184, 134, 11, 0.45);
+    color: var(--text-main);
+}
+
+a[href*="formulario_reserva.html"]:hover {
+    background-color: var(--accent-wine-hover);
+    border-color: var(--accent-gold);
+    color: #ffffff;
+}
+
+a[href$=".pdf"] {
+    display: inline-block;
+    padding: 11px 20px;
+    margin: 4px auto 18px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+    background-color: rgba(184, 134, 11, 0.12);
+    color: var(--accent-gold-light);
+    border: 1px solid var(--accent-gold);
+}
+
+a[href$=".pdf"]:hover {
+    background-color: var(--accent-gold);
+    color: #141414;
+    transform: translateY(-2px);
+}
+
+header a[href*="index.html"],
+a[href*="index.html"],
+a[href*="Restaurante/"],
+a[href*="Restaurante.html"],
+footer a {
+    display: inline-block;
+    margin-top: 6px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 1px dashed rgba(184, 134, 11, 0.55);
+    padding-bottom: 3px;
+}
+
+header a[href*="index.html"]:hover,
+a[href*="index.html"]:hover,
+a[href*="Restaurante/"]:hover,
+a[href*="Restaurante.html"]:hover,
+footer a:hover {
+    color: var(--accent-gold-light);
+    border-bottom-color: var(--accent-gold-light);
+}
+
+/* =========================================
+   TABLA DE HORARIOS
+   ========================================= */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 28px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+    display: block;
+    overflow-x: auto;
+}
+
+thead,
+tbody {
+    width: 100%;
+    display: table;
+    table-layout: fixed;
+    min-width: 660px;
+}
+
+thead th {
+    background-color: #191919;
+    color: var(--accent-gold);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 16px 10px;
+    border: none;
+    border-bottom: 1px solid var(--border-subtle);
+    text-align: center;
+}
+
+tbody th,
+tbody td {
+    padding: 16px 10px;
+    font-weight: 400;
+    font-size: 0.92rem;
+    color: var(--text-main);
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+thead th:first-child,
+tbody th:first-child {
+    font-weight: 600;
+    color: var(--accent-gold);
+    text-align: left;
+    padding-left: 18px;
+    background-color: rgba(184, 134, 11, 0.05);
+}
+
+tbody tr th:nth-child(2),
+tbody tr td:nth-child(2) {
+    color: #e295a0;
+    background-color: rgba(110, 30, 42, 0.18);
+    font-weight: 500;
+}
+
+tbody tr:hover th:not(:first-child),
+tbody tr:hover td {
+    background-color: rgba(184, 134, 11, 0.08);
+}
+
+tbody tr:last-child th,
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =========================================
+   PIE DE PÁGINA
+   ========================================= */
+footer {
+    margin-top: auto;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+footer p {
+    color: var(--text-muted);
+    margin-bottom: 0;
+}
+
+/* =========================================
+   AJUSTES RESPONSIVE PARA MÓVIL
+   ========================================= */
+@media (max-width: 600px) {
+    body {
+        padding: 24px 14px 20px;
+    }
+
+    nav,
+    body > ul,
+    form {
+        padding: 18px 16px;
+    }
+
+    a[href*="formulario_"],
+    a[href$=".pdf"],
+    button[type="submit"],
+    input[type="submit"],
+    button[type="reset"],
+    input[type="reset"] {
+        display: block;
+        width: 100%;
+        margin: 8px 0 0;
+    }
+}

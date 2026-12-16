@@ -1,31 +1,114 @@
-.digitalizacion{
-    background-color: #7acdd8;
+/* Paleta base */
+:root {
+    --fondo: #141414;
+    --tarjeta: #1F1F1F;
+    --bronce: #B8860B;
+    --burdeos: #6E1E2A;
+    --texto: #F4F4F2;
+    --texto-suave: #B8B8B2;
 }
 
-.BD {
-    background-color: rgb(214, 73, 73);
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-.SI {
-    background-color: #9eebf5;
+body {
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, sans-serif;
+    max-width: 920px;
+    margin: 36px auto;
+    padding: 0 18px;
+    line-height: 1.5;
 }
 
-.programacion {
-    background-color: rgb(163, 48, 163);
+header {
+    text-align: center;
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.35);
 }
 
-.LM {
-    background-color: aqua;
+header h1 {
+    font-size: 2.2rem;
+    letter-spacing: 0.04em;
 }
 
-.SOS {
-    background-color: greenyellow;
+/* Tabla sencilla y legible */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--tarjeta);
+    border: 1px solid rgba(184, 134, 11, 0.3);
+    margin-bottom: 20px;
 }
 
-.ED {
-    background-color: yellow;
+th {
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 10px 8px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-align: center;
 }
 
-.IP {
-    background-color: royalblue;
+thead th {
+    background-color: #191919;
+    color: var(--bronce);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+}
+
+/* Columna de horas */
+tbody th:first-child {
+    color: var(--bronce);
+    font-weight: 600;
+    background-color: rgba(184, 134, 11, 0.06);
+    white-space: nowrap;
+}
+
+/* Fila de recreo */
+th[colspan="5"] {
+    background-color: var(--burdeos);
+    color: var(--texto);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+}
+
+/* Colores suaves por asignatura */
+.programacion { background-color: rgba(184, 134, 11, 0.14); }
+.BD           { background-color: rgba(110, 30, 42, 0.22); }
+.SI           { background-color: rgba(255, 255, 255, 0.04); }
+.ED           { background-color: rgba(184, 134, 11, 0.08); }
+.LM           { background-color: rgba(110, 30, 42, 0.12); }
+.IP           { background-color: rgba(255, 255, 255, 0.02); }
+.digitalizacion { background-color: rgba(184, 134, 11, 0.18); }
+.SOS          { background-color: rgba(110, 30, 42, 0.16); }
+
+/* Enlace de volver */
+a[href*="index.html"] {
+    display: inline-block;
+    color: var(--bronce);
+    text-decoration: none;
+    padding: 10px 16px;
+    border: 1px solid rgba(184, 134, 11, 0.35);
+    border-radius: 6px;
+    background-color: var(--tarjeta);
+    font-size: 0.92rem;
+}
+
+a[href*="index.html"]:hover {
+    background-color: var(--bronce);
+    color: var(--fondo);
+}
+
+footer {
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(184, 134, 11, 0.25);
+    text-align: center;
+    font-size: 0.88rem;
+    color: var(--texto-suave);
 }

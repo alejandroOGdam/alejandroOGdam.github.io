@@ -1,3 +1,78 @@
-header{
-    background-color: rgb(135, 221, 210);
+/* Paleta base */
+html {
+    --fondo: #141414;
+    --tarjeta: #1F1F1F;
+    --bronce: #B8860B;
+    --burdeos: #6E1E2A;
+    --texto: #F4F4F2;
+    --texto-suave: #B8B8B2;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    max-width: 680px;
+    margin: 40px auto;
+    padding: 0 20px;
+    line-height: 1.6;
+}
+
+header {
+    text-align: center;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.35);
+}
+
+header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    letter-spacing: 0.05em;
+}
+
+/* Enlaces principales como bloques limpios */
+body > a {
+    display: block;
+    background-color: var(--tarjeta);
+    color: var(--texto);
+    text-decoration: none;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(184, 134, 11, 0.25);
+    font-weight: 500;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+body > a:hover {
+    background-color: #262626;
+    border-color: var(--bronce);
+    color: var(--bronce);
+}
+
+/* Destaca el enlace de contacto con el tono burdeos */
+a[href*="formulario"] {
+    border-color: rgba(110, 30, 42, 0.7);
+}
+
+a[href*="formulario"]:hover {
+    background-color: var(--burdeos);
+    border-color: var(--bronce);
+    color: var(--texto);
+}
+
+footer {
+    margin-top: 32px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(184, 134, 11, 0.25);
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--texto-suave);
 }
